@@ -100,3 +100,16 @@ def test_model_tab_shows_saved_evaluation(app):
     v = metric_values(app)
     assert v["ROC-AUC"][0] == f"{metrics.at['roc_auc', 'model']:.3f}"
     assert v["Average precision"][0] == f"{metrics.at['average_precision', 'model']:.3f}"
+
+
+def test_cloud_entry_point_opens_dashboard_without_rebuilding():
+    from run import completion_marker
+    marker = completion_marker()
+    if not marker.exists():
+        pytest.skip("no completed pipeline run (python run.py)")
+    marker_time, db_before = marker.stat().st_mtime_ns, _digest()
+    at = AppTest.from_file(str(project_path("streamlit_app.py")), default_timeout=90).run()
+    assert not at.exception and not at.error
+    assert [t.label for t in at.tabs] == ["Executive Overview", "Customer Segmentation",
+                                          "Predictive Analytics", "Data Quality & Governance"]
+    assert marker.stat().st_mtime_ns == marker_time and _digest() == db_before  # pipeline not rerun

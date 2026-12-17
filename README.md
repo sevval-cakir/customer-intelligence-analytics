@@ -31,7 +31,7 @@ All values come from the saved project outputs (`outputs/`) and are reproducible
 | Inactivity model (test snapshot 2025-12-31) | **ROC-AUC 0.824 vs 0.703** for the recency rule · average precision 0.421 vs 0.236 |
 | Top 20% highest risk (716 of 3,576 members) | Model: **257** members who became inactive (35.9%, 3.09x lift) · Rule: 184 (25.7%, 2.21x lift) |
 | Governed metrics | 10 KPIs defined once in `config/metrics.json`, calculated once in SQL, for 36 months |
-| Quality | **139/139** validation checks pass · **63/63** automated tests pass |
+| Quality | **139/139** validation checks pass · **64/64** automated tests pass |
 
 **Predictive lift is not business impact.** The model finds 73 more future-inactive members than the rule in a list of the same size. That shows better targeting, not that contacting those members would change their behavior. Measuring that would need a controlled experiment with a holdout group.
 
@@ -108,11 +108,11 @@ Each pipeline step validates its own output and saves the results to `outputs/`.
 | Governed metrics | 21 | Reconciliation to source, independent recount, rate bounds, registry matches SQL |
 | **Total** | **139** | **All pass** |
 
-The automated test suite (`pytest`, 63 tests, all passing on Python 3.9.6) covers generator reproducibility, join fan-out, point-in-time correctness, segment rules, leakage safeguards (preprocessing fitted on training rows only), metric definitions, and the dashboard. The dashboard tests use Streamlit's `AppTest` to render every tab, check that displayed KPIs match the governed table, and confirm the database file is unchanged afterwards.
+The automated test suite (`pytest`, 64 tests, all passing on Python 3.9.6 and 3.11) covers generator reproducibility, join fan-out, point-in-time correctness, segment rules, leakage safeguards (preprocessing fitted on training rows only), metric definitions, and the dashboard. The dashboard tests use Streamlit's `AppTest` to render every tab, check that displayed KPIs match the governed table, and confirm the database file is unchanged afterwards.
 
 ## Quick Start
 
-Tested with **Python 3.9.6** on macOS. The full pipeline takes about 20 seconds.
+Tested with **Python 3.9.6** and **3.11** on macOS. The full pipeline takes about 20 seconds.
 
 ```bash
 git clone https://github.com/sevval-cakir/customer-intelligence-analytics.git
@@ -123,17 +123,27 @@ source .venv/bin/activate           # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python run.py                       # full pipeline; add --quiet for a progress summary only
-pytest                              # 63 tests
+pytest                              # 64 tests
 streamlit run app.py                # dashboard at http://localhost:8501
 ```
 
 Each stage can also be run on its own, for example `python -m src.segmentation` (see `run.py` for the order). `python -m src.build_customer_360 --snapshot 2025-09-30` builds an extra snapshot for any date.
+
+### Deploy on Streamlit Community Cloud
+
+1. At [share.streamlit.io](https://share.streamlit.io), choose **Create app** and select this repository, branch `main`.
+2. Set the main file path to **`streamlit_app.py`**.
+3. Under **Advanced settings**, choose **Python 3.11**. No secrets or API keys are needed.
+4. Deploy.
+
+The database and raw data are not stored in the repository. On the first visit after each server start, `streamlit_app.py` runs `run.py` once (about 30 seconds) while showing a loading message, then opens the dashboard. Concurrent visitors wait for the same run, and an interrupted or failed run is never shown as a dashboard. The governance tab shows "no saved run" for automated tests, because `pytest` is not run on the server.
 
 ## Repository Structure
 
 ```
 ├── run.py                  One-command pipeline
 ├── app.py                  Streamlit dashboard (read-only)
+├── streamlit_app.py        Cloud entry point: builds the data once, then runs app.py
 ├── config/
 │   ├── settings.json       Seed, dates, business rules, model and clustering settings
 │   └── metrics.json        Governed KPI registry

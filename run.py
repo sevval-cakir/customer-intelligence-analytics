@@ -14,7 +14,16 @@ import subprocess
 import sys
 import time
 
-from src.config import PROJECT_ROOT
+from src.config import PROJECT_ROOT, load_config, project_path
+
+# Written only after every stage succeeds; removed when a run starts. Lets
+# streamlit_app.py tell a complete build from an interrupted one.
+COMPLETION_MARKER = ".pipeline_complete"
+
+
+def completion_marker():
+    return project_path(load_config()["paths"]["database"]).parent / COMPLETION_MARKER
+
 
 STAGES = [
     ("Generate synthetic data", "src.generate_data"),
@@ -32,6 +41,8 @@ def main() -> int:
     parser.add_argument("--quiet", action="store_true", help="show only progress and the summary")
     args = parser.parse_args()
 
+    marker = completion_marker()
+    marker.unlink(missing_ok=True)
     results = []
     started = time.perf_counter()
     for i, (name, module) in enumerate(STAGES, start=1):
@@ -57,6 +68,7 @@ def main() -> int:
     print(f"\n{'Pipeline stopped: a stage failed.' if failed else 'All stages completed.'} "
           f"Total {time.perf_counter() - started:.1f}s")
     if not failed:
+        marker.write_text("ok\n", encoding="utf-8")
         print("Next: pytest   |   streamlit run app.py")
     return 1 if failed else 0
 

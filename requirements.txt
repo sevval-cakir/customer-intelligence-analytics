@@ -1,4 +1,4 @@
-# Tested with Python 3.9.6
+# Tested with Python 3.9.6 (macOS) and 3.11 (pinned versions also have Linux x86-64 wheels)
 pandas==2.3.3
 numpy==2.0.2
 scikit-learn==1.6.1
@@ -6,3 +6,4 @@ streamlit==1.50.0
 plotly==7.1.0
 pytest==8.4.2
 matplotlib==3.9.4  # static PNG charts for the README (Plotly is used for the dashboard)
+scipy<1.18  # scikit-learn 1.6.1 passes L-BFGS-B options that SciPy 1.18 removes
