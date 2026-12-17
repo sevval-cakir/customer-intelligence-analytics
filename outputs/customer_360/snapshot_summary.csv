@@ -1,0 +1,4 @@
+snapshot_date,customers,no_purchase_history,purchased_last_90d,purchased_last_180d,median_tenure_days,total_spending_180d,avg_spending_180d,median_days_since_last_purchase
+2025-06-30,4420,113,3140,3534,537.0,1807928.53,409.03,27.0
+2025-12-31,5229,107,3661,4121,620.0,2254851.44,431.22,25.0
+2026-06-30,6000,143,3820,4413,709.5,2141888.83,356.98,39.0

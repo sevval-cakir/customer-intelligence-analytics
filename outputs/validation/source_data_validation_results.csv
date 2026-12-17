@@ -1,0 +1,23 @@
+check,description,violations,status
+customers_duplicate_id,customer_id is unique,0,PASS
+transactions_duplicate_id,transaction_id is unique,0,PASS
+loyalty_events_duplicate_id,event_id is unique,0,PASS
+customers_missing_critical_values,No missing customer attributes,0,PASS
+transactions_missing_critical_values,No missing transaction attributes,0,PASS
+loyalty_events_missing_critical_values,No missing loyalty event attributes,0,PASS
+invalid_date_format,All dates are valid ISO dates (YYYY-MM-DD),0,PASS
+registration_outside_window,Registration dates fall inside the data window,0,PASS
+transactions_outside_window,Transaction dates fall inside the data window,0,PASS
+loyalty_events_outside_window,Loyalty event dates fall inside the data window,0,PASS
+transactions_before_registration,No purchase is dated before the customer registered,0,PASS
+loyalty_events_before_registration,No loyalty event is dated before the customer registered,0,PASS
+transactions_orphan_customer,Every transaction belongs to a known customer,0,PASS
+loyalty_events_orphan_customer,Every loyalty event belongs to a known customer,0,PASS
+loyalty_events_orphan_transaction,Every referenced transaction_id exists,0,PASS
+loyalty_transaction_customer_mismatch,A linked transaction belongs to the same customer and date as the event,0,PASS
+invalid_transaction_amount,Transaction amounts are positive and below the plausibility limit,0,PASS
+invalid_event_type,Event types are within the allowed set,0,PASS
+inconsistent_event_points,Points and transaction links match the event type,0,PASS
+one_enrollment_per_customer,"Every customer has exactly one enrollment event, on the registration date",0,PASS
+negative_points_balance,No customer has redeemed more points than earned,0,PASS
+invalid_categorical_values,"Region, channels, tier, and category use the allowed values",0,PASS

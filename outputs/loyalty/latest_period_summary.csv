@@ -1,0 +1,11 @@
+metric_id,display_name,unit,month_start,value,previous_month,change_vs_previous_month,same_month_prior_year,change_vs_prior_year
+total_registered_members,Total Registered Members,members,2026-06-01,6000.0,5868.0,132.0,4420.0,1580.0
+new_members,New Members,members,2026-06-01,132.0,151.0,-19.0,133.0,-1.0
+active_members,Active Members,members,2026-06-01,2444.0,2461.0,-17.0,2102.0,342.0
+active_member_rate,Active Member Rate,ratio,2026-06-01,0.4073,0.4194,-0.0121,0.4756,-0.0683
+loyalty_activity_count,Loyalty Activity Count,events,2026-06-01,6511.0,6324.0,187.0,5620.0,891.0
+redemption_participation_rate,Redemption Participation Rate,ratio,2026-06-01,0.2553,0.219,0.0363,0.2626,-0.0073
+total_points_earned,Total Points Earned,points,2026-06-01,682053.0,386744.0,295309.0,578775.0,103278.0
+total_points_redeemed,Total Points Redeemed,points,2026-06-01,384000.0,321000.0,63000.0,337000.0,47000.0
+member_retention_rate,Member Retention Rate,ratio,2026-06-01,0.6546,0.6736,-0.019,0.6914,-0.0368
+retail_revenue,Retail Revenue,currency,2026-06-01,384317.9,383656.61,661.29,333454.68,50863.22

@@ -1,0 +1,13 @@
+snapshot_date,check,violations,status
+2025-06-30,segment_count_matches_population,0,PASS
+2025-06-30,segment_no_duplicates,0,PASS
+2025-06-30,segment_every_customer_assigned,0,PASS
+2025-12-31,segment_count_matches_population,0,PASS
+2025-12-31,segment_no_duplicates,0,PASS
+2025-12-31,segment_every_customer_assigned,0,PASS
+2026-06-30,segment_count_matches_population,0,PASS
+2026-06-30,segment_no_duplicates,0,PASS
+2026-06-30,segment_every_customer_assigned,0,PASS
+2026-06-30,cluster_count_matches_population,0,PASS
+2026-06-30,cluster_no_duplicates,0,PASS
+2026-06-30,cluster_valid_assignment,0,PASS

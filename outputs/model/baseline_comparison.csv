@@ -1,0 +1,4 @@
+approach,ranking_score,population,overall_inactivity_rate,selected_customers,selected_inactivity_rate,inactive_identified,share_of_all_inactive_captured,lift_vs_overall
+logistic_regression,probability,3576,0.1161,716,0.3589,257,0.6193,3.093
+recency_rule,days_since_last_loyalty_activity,3576,0.1161,716,0.257,184,0.4434,2.214
+difference_model_minus_rule,,3576,0.1161,0,0.1019,73,0.1759,0.879

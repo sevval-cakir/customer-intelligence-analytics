@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Generated data (reproducible with: python run.py)
+data/raw/*.csv
+data/*.db
+data/*.db-journal
+
+# Machine-specific test run output (recreated by every pytest run)
+outputs/tests/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Browser / screenshot tooling
+.playwright/
+playwright-report/
+test-results/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Private notes (never commit)
+notes/
+private/
+*.private.md

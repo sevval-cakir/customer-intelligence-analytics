@@ -1,0 +1,6 @@
+cluster_id,cluster_name,customers,pct_customers,median_days_since_last_purchase,no_purchase_history,median_days_since_last_loyalty_activity,no_loyalty_activity_history,purchased_180d,avg_transactions_180d,avg_spending_180d,median_avg_basket_180d,avg_loyalty_activity_180d,redemption_participation_pct,avg_purchase_activity_change,median_tenure_days
+0,No Purchase History,143,2.4,,143,,143,0,0.0,0.0,,0.0,0.0,0.0,115.0
+1,Loyal Frequent Redeemers,1840,30.7,9.0,0,10.0,0,1840,14.48,858.71,54.12,14.6,99.3,0.05,684.5
+2,Growing Occasional Shoppers,1296,21.6,19.0,0,21.0,18,1296,4.01,220.31,47.53,3.56,10.3,0.75,430.5
+3,Cooling Occasional Shoppers,1273,21.2,81.0,0,91.0,4,1273,3.85,215.99,47.61,3.57,18.8,-0.61,655.0
+4,Lapsed Customers,1448,24.1,382.5,0,400.0,18,4,0.01,0.96,162.14,0.0,0.0,0.0,951.5

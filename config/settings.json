@@ -1,0 +1,90 @@
+{
+  "random_seed": 42,
+  "n_customers": 6000,
+
+  "data_window": {
+    "start_date": "2023-07-01",
+    "end_date": "2026-06-30",
+    "note": "The loyalty program launched on 2023-07-01. All customers enroll inside this 36-month window, and the extract is taken on end_date."
+  },
+
+  "observation_design": {
+    "prediction_horizon_months": 6,
+    "train_snapshot_date": "2025-06-30",
+    "test_snapshot_date": "2025-12-31",
+    "descriptive_snapshot_date": "2026-06-30",
+    "note": "Features use only activity on or before a snapshot date. The label is whether the customer makes no purchase in the following 6 months. The training labels (2025-07-01 to 2025-12-31) end exactly at the test snapshot, so the test period (2026-01-01 to 2026-06-30) is never seen during training. The descriptive snapshot (the extract date) has no future outcome window and is used for descriptive analytics only."
+  },
+
+  "membership_tiers": {
+    "basis": "Trailing 12-month spend as of data_window.end_date",
+    "silver_min_spend": 300,
+    "gold_min_spend": 1000,
+    "platinum_min_spend": 2500,
+    "note": "membership_tier is a snapshot attribute at the extract date. It reflects future activity relative to earlier snapshots and must not be used as a predictive feature."
+  },
+
+  "loyalty_rules": {
+    "points_per_currency_unit": 1,
+    "welcome_bonus_points": 100,
+    "birthday_bonus_points": 100,
+    "campaign_bonus_points": 250,
+    "redemption_block_points": 500
+  },
+
+  "segmentation": {
+    "lifecycle": {
+      "new_member_max_tenure_days": 90,
+      "declining_max_activity_change": -0.5,
+      "declining_min_previous_activity": 3,
+      "highly_engaged_min_transactions_90d": 8,
+      "highly_engaged_max_loyalty_recency_days": 30,
+      "note": "Thresholds chosen from the Customer 360 distributions: 8 purchases in 90 days is roughly the 75th percentile of customers active in the last 90 days. Inactive uses the 180-day feature window. Precedence is documented in sql/lifecycle_segmentation.sql."
+    },
+    "kmeans": {
+      "snapshot_date": "2026-06-30",
+      "k_min": 2,
+      "k_max": 6,
+      "random_state": 42,
+      "n_init": 20,
+      "selected_k": 4,
+      "cluster_names": {"1": "Loyal Frequent Redeemers", "2": "Growing Occasional Shoppers", "3": "Cooling Occasional Shoppers", "4": "Lapsed Customers"},
+      "note": "selected_k and cluster_names were set after inspecting outputs/segmentation/kmeans_evaluation.csv and cluster_profiles.csv. Cluster IDs are ordered by ascending median purchase recency. Re-check names if features, data or k change."
+    }
+  },
+
+  "model": {
+    "positive_threshold": 0.5,
+    "top_share": 0.2,
+    "logistic_regression": {"C": 1.0, "penalty": "l2", "solver": "lbfgs", "max_iter": 1000},
+    "note": "Settings are fixed in advance (no hyperparameter search). The 0.5 threshold and the top-20% selection are business conventions, not tuned on any outcome data."
+  },
+
+  "validation": {
+    "max_plausible_transaction_amount": 5000
+  },
+
+  "paths": {
+    "raw_data_dir": "data/raw",
+    "database": "data/retail_analytics.db",
+    "schema_sql": "sql/schema.sql",
+    "validation_sql": "sql/validation/source_data_checks.sql",
+    "profile_sql": "sql/validation/data_profile.sql",
+    "validation_output": "outputs/validation/source_data_validation_results.csv",
+    "customer_360_table_sql": "sql/customer_360_table.sql",
+    "customer_360_sql": "sql/customer_360.sql",
+    "customer_360_checks_sql": "sql/validation/customer_360_checks.sql",
+    "customer_360_reconciliation_sql": "sql/validation/customer_360_reconciliation.sql",
+    "customer_360_output_dir": "outputs/customer_360",
+    "segmentation_tables_sql": "sql/segmentation_tables.sql",
+    "lifecycle_segmentation_sql": "sql/lifecycle_segmentation.sql",
+    "segmentation_output_dir": "outputs/segmentation",
+    "model_tables_sql": "sql/model_tables.sql",
+    "inactivity_labels_sql": "sql/inactivity_labels.sql",
+    "model_output_dir": "outputs/model",
+    "metrics_registry": "config/metrics.json",
+    "loyalty_metrics_sql": "sql/loyalty_metrics.sql",
+    "cohort_activity_sql": "sql/cohort_activity.sql",
+    "loyalty_output_dir": "outputs/loyalty"
+  }
+}

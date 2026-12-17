@@ -1,0 +1,6 @@
+,definition,count,mean,std,min,25%,50%,75%,max
+log_recency_days,Recency: log(1 + days_since_last_purchase),5857.0,3.697,1.768,0.0,2.398,3.689,5.17,6.999
+log_frequency_180d,Frequency: log(1 + transaction_count_180d),5857.0,1.434,1.088,0.0,0.693,1.386,2.303,3.932
+log_avg_basket_180d,Monetary: log(average_transaction_value_180d); median-imputed when no purchase in 180 days,5857.0,3.928,0.548,1.399,3.668,3.927,4.182,6.87
+log_redemptions_180d,Loyalty engagement: log(1 + redemption_count_180d),5857.0,0.344,0.48,0.0,0.0,0.0,0.693,2.303
+purchase_activity_change,"Behavioral change: last 90 vs previous 90 days, already bounded to [-1, 1]",5857.0,0.049,0.546,-1.0,-0.2,0.0,0.333,1.0

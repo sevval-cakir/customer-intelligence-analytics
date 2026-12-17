@@ -1,0 +1,4 @@
+dataset,snapshot_date,registered_customers,eligible_customers,inactive_next_6m,active_next_6m,inactivity_rate,median_days_since_last_loyalty_activity,median_transaction_count_90d,median_redemption_count_180d,median_average_transaction_value_180d,median_loyalty_activity_change,median_customer_tenure_days
+train,2025-06-30,4420,3034,246.0,2788.0,0.0811,15.0,4.0,1.0,51.3,0.2,490.0
+test,2025-12-31,5229,3576,415.0,3161.0,0.1161,13.0,4.0,1.0,51.875,0.2,550.5
+latest,2026-06-30,6000,3702,,,,16.0,4.0,1.0,50.96,0.1765,596.0

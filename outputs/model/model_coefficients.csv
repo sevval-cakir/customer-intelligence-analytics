@@ -1,0 +1,7 @@
+feature,transform,coefficient,odds_ratio_per_1sd,description
+transaction_count_90d,"log1p, standardized",-1.0874,0.337,Recent purchase frequency
+days_since_last_loyalty_activity,"log1p, standardized",0.4064,1.501,Loyalty recency (the baseline's signal)
+customer_tenure_days,standardized,0.3107,1.364,Membership tenure
+loyalty_activity_change,standardized,0.2901,1.337,"Trend: last 90 vs previous 90 days, bounded [-1, 1]"
+average_transaction_value_180d,"log1p, standardized",-0.1679,0.845,Monetary value per purchase
+redemption_count_180d,"log1p, standardized",-0.1517,0.859,Rewards redemption frequency

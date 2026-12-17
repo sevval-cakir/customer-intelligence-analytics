@@ -1,0 +1,31 @@
+snapshot_date,check,description,violations,status
+2025-06-30,c360_duplicate_customer_snapshot,One row per customer per snapshot (no fan-out or duplicate loads),0,PASS
+2025-06-30,c360_missing_registered_customers,Every customer registered on or before the snapshot is present,0,PASS
+2025-06-30,c360_registered_after_snapshot,No customer registered after the snapshot is included,0,PASS
+2025-06-30,c360_future_activity,No recency or tenure value points to a date after the snapshot,0,PASS
+2025-06-30,c360_last_purchase_mismatch,Purchase recency matches the latest source transaction on or before the snapshot,0,PASS
+2025-06-30,c360_missing_required_values,"Attributes, counts, spending and points are never NULL",0,PASS
+2025-06-30,c360_negative_values,"Counts, spending and points are non-negative",0,PASS
+2025-06-30,c360_window_nesting,Shorter windows never exceed longer ones (30d <= 90d <= 180d),0,PASS
+2025-06-30,c360_invalid_feature_ranges,"Shares in [0, 1], change scores in [-1, 1], averages positive",0,PASS
+2025-06-30,c360_no_activity_handling,"NULLs are used only where activity is absent, and always where it is absent",0,PASS
+2025-12-31,c360_duplicate_customer_snapshot,One row per customer per snapshot (no fan-out or duplicate loads),0,PASS
+2025-12-31,c360_missing_registered_customers,Every customer registered on or before the snapshot is present,0,PASS
+2025-12-31,c360_registered_after_snapshot,No customer registered after the snapshot is included,0,PASS
+2025-12-31,c360_future_activity,No recency or tenure value points to a date after the snapshot,0,PASS
+2025-12-31,c360_last_purchase_mismatch,Purchase recency matches the latest source transaction on or before the snapshot,0,PASS
+2025-12-31,c360_missing_required_values,"Attributes, counts, spending and points are never NULL",0,PASS
+2025-12-31,c360_negative_values,"Counts, spending and points are non-negative",0,PASS
+2025-12-31,c360_window_nesting,Shorter windows never exceed longer ones (30d <= 90d <= 180d),0,PASS
+2025-12-31,c360_invalid_feature_ranges,"Shares in [0, 1], change scores in [-1, 1], averages positive",0,PASS
+2025-12-31,c360_no_activity_handling,"NULLs are used only where activity is absent, and always where it is absent",0,PASS
+2026-06-30,c360_duplicate_customer_snapshot,One row per customer per snapshot (no fan-out or duplicate loads),0,PASS
+2026-06-30,c360_missing_registered_customers,Every customer registered on or before the snapshot is present,0,PASS
+2026-06-30,c360_registered_after_snapshot,No customer registered after the snapshot is included,0,PASS
+2026-06-30,c360_future_activity,No recency or tenure value points to a date after the snapshot,0,PASS
+2026-06-30,c360_last_purchase_mismatch,Purchase recency matches the latest source transaction on or before the snapshot,0,PASS
+2026-06-30,c360_missing_required_values,"Attributes, counts, spending and points are never NULL",0,PASS
+2026-06-30,c360_negative_values,"Counts, spending and points are non-negative",0,PASS
+2026-06-30,c360_window_nesting,Shorter windows never exceed longer ones (30d <= 90d <= 180d),0,PASS
+2026-06-30,c360_invalid_feature_ranges,"Shares in [0, 1], change scores in [-1, 1], averages positive",0,PASS
+2026-06-30,c360_no_activity_handling,"NULLs are used only where activity is absent, and always where it is absent",0,PASS

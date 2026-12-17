@@ -1,0 +1,10 @@
+grouping,group,customers,mean_probability,expected_inactive
+risk_band,<5%,1773,0.02,35.319
+risk_band,5-10%,639,0.072,46.06
+risk_band,10-25%,767,0.162,124.027
+risk_band,25-50%,431,0.349,150.255
+risk_band,>=50%,92,0.573,52.7
+lifecycle_segment,Declining Engagement,284,0.134,38.029
+lifecycle_segment,Highly Engaged,748,0.01,7.751
+lifecycle_segment,New Members,329,0.106,35.02
+lifecycle_segment,Regular Active,2341,0.14,327.561
